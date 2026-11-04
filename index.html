@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kittichai Panyapa, Unity gameplay & multiplayer programmer. Sole programmer of Together in the Void, a two-player online co-op puzzle-platformer on Photon Fusion 2.">
+<meta name="description" content="Kittichai Panyapa, Unity gameplay & multiplayer programmer. Sole programmer of Together in the Void, a two-player online co-op puzzle-platformer on Photon Fusion 2, Top 12 finalist at Game Talent Showcase 2026.">
 <meta name="theme-color" content="#110F1E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kimzer06.github.io/">
-<meta property="og:title" content="Kittichai Panyapa · Unity Gameplay & Multiplayer Programmer">
-<meta property="og:description" content="Kittichai Panyapa, Unity gameplay & multiplayer programmer. Sole programmer of Together in the Void, a two-player online co-op puzzle-platformer on Photon Fusion 2.">
+<meta property="og:title" content="Kittichai Panyapa &middot; Unity Gameplay & Multiplayer Programmer">
+<meta property="og:description" content="Kittichai Panyapa, Unity gameplay & multiplayer programmer. Sole programmer of Together in the Void, a two-player online co-op puzzle-platformer on Photon Fusion 2, Top 12 finalist at Game Talent Showcase 2026.">
 <meta property="og:image" content="https://kimzer06.github.io/assets/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kimzer06.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23F6BC45%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2226%22%20fill%3D%22%231C1406%22%3EKP%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
-<title>Kittichai Panyapa · Unity Gameplay &amp; Multiplayer Programmer</title>
+<title>Kittichai Panyapa &middot; Unity Gameplay &amp; Multiplayer Programmer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
@@ -352,7 +352,27 @@
     overflow-wrap: anywhere;
   }
 
-  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
+  .showcase {
+    display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(18px, 3vw, 32px); align-items: center;
+    padding: clamp(16px, 2.4vw, 24px); border-radius: 12px;
+    background: color-mix(in srgb, var(--gold) 9%, var(--panel-2));
+    border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  }
+  @media (max-width: 860px) { .showcase { grid-template-columns: minmax(0, 1fr); } }
+  .showcase .label { color: var(--gold); }
+  .showcase h4 { margin: 8px 0 0; font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+  .showcase p { margin-top: 10px; color: var(--ink-dim); font-size: .92rem; }
+  .showcase-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 8px; }
+  .showcase-grid .shot { aspect-ratio: auto; }
+  .showcase-grid .sc-stage { grid-column: 1; grid-row: 1; aspect-ratio: 1600 / 740; }
+  .showcase-grid .sc-team { grid-column: 1; grid-row: 2; aspect-ratio: 16 / 10; }
+  .showcase-grid .sc-booth { grid-column: 2; grid-row: 1 / span 2; }
+  @media (max-width: 520px) {
+    .showcase-grid { grid-template-columns: minmax(0, 1fr); }
+    .showcase-grid .sc-stage, .showcase-grid .sc-team { grid-column: 1; grid-row: auto; }
+    .showcase-grid .sc-booth { grid-column: 1; grid-row: auto; aspect-ratio: 3 / 4; }
+  }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: relative; }
   .timeline li { position: relative; padding: 26px 18px 0 0; }
   .timeline li::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line-strong); }
   .timeline li::after {
@@ -560,7 +580,7 @@
         <img class="art" src="assets/titv-keyart.jpg" alt="Key art of Lyra and the robot Bobby floating through space" width="1600" height="900">
         <img class="logo" src="assets/titv-logo.webp" alt="Together in the Void logo" width="960" height="449">
         <div class="chips">
-          <span class="chip-solid gold">Complete · Oct 2026</span>
+          <span class="chip-solid gold">Top 12 finalist · Game Talent Showcase 2026</span>
           <span class="chip-solid">2-player online co-op</span>
           <span class="chip-solid">Unity 6 · Photon Fusion 2</span>
         </div>
@@ -610,6 +630,19 @@
             <figcaption><b>Portal gun.</b> Raycast shots, a networked portal pair, and momentum that carries through for players, boulders and trains.</figcaption>
           </figure>
         </div>
+
+        <section class="showcase" aria-labelledby="tgs-title">
+          <div class="showcase-text">
+            <span class="label">Oct 2026 · gamescom asia × Thailand Game Show</span>
+            <h4 id="tgs-title">Top 12 finalist, Game Talent Showcase 2026</h4>
+            <p>Together in the Void was picked as one of 12 finalist teams in the showcase presented by depa with the Thai Game Association. We ran a public booth where players tried the game and covered our poster with feedback notes.</p>
+          </div>
+          <div class="showcase-grid">
+            <button class="shot sc-stage" type="button" data-full="assets/tgs-stage.jpg" aria-label="Enlarge stage photo"><img src="assets/tgs-stage.jpg" alt="All 12 finalist teams on the Game Talent Showcase 2026 stage" loading="lazy" width="1600" height="740"></button>
+            <button class="shot sc-team" type="button" data-full="assets/tgs-team.jpg" aria-label="Enlarge team photo"><img src="assets/tgs-team.jpg" alt="The Together in the Void team with our lecturer at the booth" loading="lazy" width="1200" height="900"></button>
+            <button class="shot sc-booth" type="button" data-full="assets/tgs-booth.jpg" aria-label="Enlarge booth photo"><img src="assets/tgs-booth.jpg" alt="Our booth: two laptops with controllers and player feedback notes across the poster" loading="lazy" width="584" height="790"></button>
+          </div>
+        </section>
 
         <div>
           <div class="sys-head">
@@ -679,8 +712,9 @@
           <ol class="timeline">
             <li><time datetime="2025-08">Aug 2025</time><p><b>Prototype</b> on Netcode for GameObjects with Unity Relay and join codes.</p></li>
             <li><time datetime="2026-04">Apr 2026</time><p><b>First full playthrough</b>: three levels through to the end credits.</p></li>
-            <li class="now"><time datetime="2026-10-05">Oct 3–5, 2026</time><p><b>Moved to Photon Fusion 2</b> in six milestones, then removed NGO.</p></li>
+            <li><time datetime="2026-10-05">Oct 3–5, 2026</time><p><b>Moved to Photon Fusion 2</b> in six milestones, then removed NGO.</p></li>
             <li><time datetime="2026-10">Oct 2026</time><p><b>Polish pass</b>: IK, ledge grab, gamepad, shaders, two-PC build tests.</p></li>
+            <li class="now"><time datetime="2026-10">Oct 2026</time><p><b>Top 12 finalist</b> at Game Talent Showcase 2026, with a public booth.</p></li>
           </ol>
         </div>
       </div>
