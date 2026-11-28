@@ -187,12 +187,11 @@
   }
   .hero .wrap {
     position: relative;
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
     gap: clamp(28px, 5vw, 64px); align-items: center;
     padding-block: clamp(52px, 8vw, 96px) clamp(48px, 7vw, 84px);
   }
-  @media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
-  .hero-copy { min-width: 0; }
+  .hero-copy { min-width: 0; max-width: 760px; }
   .availability {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 6px 12px 6px 10px; border-radius: 999px;
@@ -216,10 +215,41 @@
     color: var(--ink-dim);
   }
   .role-line b { color: var(--ink); font-weight: 600; }
-  .lede { margin-top: 22px; font-size: clamp(1.08rem, 1.9vw, 1.25rem); line-height: 1.55; max-width: 34ch; }
+  .lede { margin-top: 22px; font-size: clamp(1.08rem, 1.9vw, 1.3rem); line-height: 1.55; max-width: 44ch; }
   .lede-sub { margin-top: 14px; color: var(--ink-dim); max-width: 52ch; }
   .lede-sub strong { color: var(--ink); font-weight: 600; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+  /* ---------- hero reel (right column) ---------- */
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+  .hero-reel { display: grid; gap: 12px; min-width: 0; }
+  .reel-main {
+    display: block; text-decoration: none; color: inherit;
+    border-radius: calc(var(--radius) + 2px); overflow: hidden;
+    border: 1px solid var(--line-strong); background: var(--panel);
+    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .55);
+    transition: transform .2s, border-color .2s;
+  }
+  .reel-main:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+  .reel-frame { display: block; aspect-ratio: 16 / 9; max-width: 100%; background: var(--panel-2); }
+  .reel-frame video { width: 100%; height: 100%; object-fit: cover; }
+  .reel-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; padding: 13px 16px; font-size: .9rem; }
+  .reel-cap b { font-weight: 600; }
+  .reel-cap span { color: var(--gold); font-size: .84rem; }
+  .reel-next {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: var(--radius); text-decoration: none; color: inherit;
+    border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-2) 80%, transparent);
+    transition: border-color .2s, background-color .2s;
+  }
+  .reel-next:hover { border-color: var(--line-strong); background: var(--panel-2); }
+  .reel-thumb { width: 96px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  .reel-next-text { display: grid; gap: 2px; min-width: 0; }
+  .reel-next-text .label { color: var(--mint); }
+  .reel-next-text b { font-weight: 600; }
+  .reel-next-text span:last-child { color: var(--ink-dim); font-size: .88rem; }
+  .reel-arrow { font-size: 1.2rem; color: var(--ink-dim); transition: transform .2s; }
+  .reel-next:hover .reel-arrow { transform: translateX(3px); color: var(--ink); }
 
   /* load-in: starts visible-ish, only a short lift */
   @media (prefers-reduced-motion: no-preference) {
@@ -229,28 +259,6 @@
     @keyframes rise { from { transform: translateY(10px); opacity: .25; } to { transform: none; opacity: 1; } }
   }
   @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
-
-  /* ---------- netcode diagram ---------- */
-  .net-card {
-    min-width: 0;
-    border: 1px solid var(--line-strong); border-radius: var(--radius);
-    background: color-mix(in srgb, var(--panel) 88%, transparent);
-    padding: 18px 18px 16px;
-  }
-  .net-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .net-card-head .t { font-weight: 600; font-size: .95rem; }
-  .net-card svg { width: 100%; height: auto; margin-top: 8px; }
-  .n-link { fill: none; stroke: var(--line-strong); stroke-width: 1.4; }
-  .n-auth { fill: none; stroke-width: 1.2; stroke-dasharray: 3 4; }
-  .n-cloud { fill: var(--panel-2); stroke: var(--line-strong); }
-  .n-text { font-family: var(--f-mono); font-size: 12px; fill: var(--ink-dim); letter-spacing: .04em; }
-  .n-text.strong { fill: var(--ink); font-weight: 600; font-size: 13px; }
-  .n-text.small { font-size: 10.5px; fill: var(--ink-dim); }
-  .n-obj { fill: var(--panel-2); stroke: var(--line-strong); }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: .8rem; color: var(--ink-dim); }
-  .legend span { display: inline-flex; align-items: center; gap: 7px; }
-  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .legend i.dash { width: 18px; height: 0; border-radius: 0; border-top: 1.5px dashed var(--ink-faint); }
 
   /* ---------- sections ---------- */
   section.band { padding-block: clamp(56px, 8vw, 96px); border-bottom: 1px solid var(--line); }
@@ -307,11 +315,6 @@
   .facts .v { color: var(--ink); }
   .facts .v small { display: block; color: var(--ink-dim); font-size: .84rem; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .stat { background: var(--panel); padding: 14px 16px; }
-  .stat b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.35rem; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-  .stat span { font-size: .82rem; color: var(--ink-dim); }
-  @media (max-width: 620px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 680px) { .clips { grid-template-columns: minmax(0, 1fr); } }
@@ -409,6 +412,7 @@
   .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
   .shot:hover img { transform: scale(1.03); }
   .proj-body { padding: clamp(18px, 3vw, 30px); display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .proj-body h3 .aka { font-weight: 500; font-size: .85rem; color: var(--ink-faint); margin-left: 6px; }
   .proj-body h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.005em; }
   .proj-body .kind { color: var(--gold); font-weight: 600; font-size: .9rem; margin-top: 2px; }
   .proj-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .84rem; color: var(--ink-dim); }
@@ -507,63 +511,26 @@
       </div>
     </div>
 
-    <figure class="net-card rise d3" aria-labelledby="net-cap">
-      <div class="net-card-head">
-        <span class="t">How the game stays in sync</span>
-        <span class="label">Fusion 2 · Shared Mode</span>
-      </div>
-      <svg id="net-svg" viewBox="0 0 440 294" role="img" aria-label="Diagram: two players connected through Photon Cloud. Each owns its own character; the master client also owns world objects.">
-        <defs>
-          <path id="p-a-up" d="M96,212 C110,140 160,96 204,84" />
-          <path id="p-up-b" d="M236,84 C280,96 330,140 344,212" />
-          <path id="p-b-up" d="M344,212 C322,150 286,112 236,96" />
-          <path id="p-up-a" d="M204,96 C154,112 118,150 96,212" />
-        </defs>
-        <!-- links -->
-        <use href="#p-a-up" class="n-link" />
-        <use href="#p-up-b" class="n-link" />
-        <use href="#p-b-up" class="n-link" opacity=".55" />
-        <use href="#p-up-a" class="n-link" opacity=".55" />
-        <!-- cloud -->
-        <rect x="140" y="52" width="160" height="56" rx="28" class="n-cloud" />
-        <text x="220" y="77" text-anchor="middle" class="n-text strong">PHOTON CLOUD</text>
-        <text x="220" y="95" text-anchor="middle" class="n-text small">relay · 32 Hz tick</text>
-        <!-- player A -->
-        <circle cx="96" cy="222" r="26" fill="none" stroke="var(--lyra)" stroke-width="1.2" class="n-auth" />
-        <circle cx="96" cy="222" r="15" fill="var(--lyra)" />
-        <text x="96" y="226" text-anchor="middle" class="n-text" style="fill:#fff;font-weight:600">A</text>
-        <text x="96" y="266" text-anchor="middle" class="n-text strong">LYRA</text>
-        <text x="96" y="283" text-anchor="middle" class="n-text small">owns her character</text>
-        <!-- player B (master) -->
-        <circle cx="344" cy="222" r="26" fill="none" stroke="var(--bobby)" stroke-width="1.2" class="n-auth" />
-        <circle cx="344" cy="222" r="15" fill="var(--bobby)" />
-        <text x="344" y="226" text-anchor="middle" class="n-text" style="fill:#fff;font-weight:600">B</text>
-        <text x="344" y="266" text-anchor="middle" class="n-text strong">BOBBY</text>
-        <text x="340" y="283" text-anchor="middle" class="n-text small">room host = master</text>
-        <path d="M330,190 l3.2,6.6 7.2,1 -5.2,5 1.3,7.2 -6.5,-3.4 -6.5,3.4 1.3,-7.2 -5.2,-5 7.2,-1z" transform="translate(28 -10) scale(.9)" fill="var(--gold)" />
-        <!-- world objects owned by master -->
-        <path d="M318,222 L252,222" class="n-auth" stroke="var(--bobby)" />
-        <rect x="196" y="204" width="52" height="36" rx="7" class="n-obj" />
-        <rect x="205" y="214" width="9" height="9" rx="2" fill="var(--ink-faint)" />
-        <circle cx="226" cy="218.5" r="4.5" fill="var(--ink-faint)" />
-        <rect x="235" y="214" width="6" height="16" rx="2" fill="var(--ink-faint)" />
-        <text x="222" y="258" text-anchor="middle" class="n-text small">world objects</text>
-        <!-- packets: networked state (mint), RPC to master (gold) -->
-        <g class="packets">
-          <circle r="4" fill="var(--mint)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0s"><mpath href="#p-a-up" /></animateMotion></circle>
-          <circle r="4" fill="var(--mint)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.2s"><mpath href="#p-up-b" /></animateMotion></circle>
-          <circle r="4" fill="var(--mint)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-.6s"><mpath href="#p-b-up" /></animateMotion></circle>
-          <circle r="4" fill="var(--mint)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.9s"><mpath href="#p-up-a" /></animateMotion></circle>
-          <circle r="3.4" fill="var(--gold)"><animateMotion dur="3.4s" repeatCount="indefinite" begin="-.3s"><mpath href="#p-a-up" /></animateMotion></circle>
-          <circle r="3.4" fill="var(--gold)"><animateMotion dur="3.4s" repeatCount="indefinite" begin="-2s"><mpath href="#p-up-b" /></animateMotion></circle>
-        </g>
-      </svg>
-      <figcaption id="net-cap" class="legend">
-        <span><i style="background:var(--mint)"></i>[Networked] state</span>
-        <span><i style="background:var(--gold)"></i>RPC to master</span>
-        <span><i class="dash"></i>state authority</span>
-      </figcaption>
-    </figure>
+    <aside class="hero-reel rise d3" aria-label="Featured projects">
+      <a class="reel-main" href="#work">
+        <span class="reel-frame">
+          <video src="assets/titv-freeze.mp4" poster="assets/titv-freeze.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gameplay clip from Together in the Void"></video>
+        </span>
+        <span class="reel-cap">
+          <b>Together in the Void</b>
+          <span>Top 12 finalist · Game Talent Showcase 2026</span>
+        </span>
+      </a>
+      <a class="reel-next" href="#jumpwf">
+        <img class="reel-thumb" src="assets/jumpwf-3.jpg" alt="" width="1280" height="716">
+        <span class="reel-next-text">
+          <span class="label">Now building</span>
+          <b>Project JumpWF</b>
+          <span>8-player online party game on Photon Quantum 3</span>
+        </span>
+        <span class="reel-arrow" aria-hidden="true">→</span>
+      </a>
+    </aside>
   </div>
 </section>
 
@@ -593,7 +560,7 @@
             <div class="kind">Senior thesis · 3D co-op puzzle-platformer</div>
             <p class="intro">A co-op puzzle-platformer in the style of <strong>It Takes Two</strong>. Lyra can freeze time, Bobby can open portals, and every puzzle needs both of them. The full loop now runs from the main menu through character select, three levels with cutscenes, and the end credits, tested in builds across two PCs.</p>
             <div class="links">
-              <a class="btn small" href="https://hakiren.itch.io/together-in-the-void" target="_blank" rel="noopener">Play on itch.io ↗</a>
+              <a class="btn small" href="https://golden-bob.itch.io/together-in-the-void" target="_blank" rel="noopener">Play on itch.io ↗</a>
               <a class="btn small" href="https://youtu.be/e-_nx0deeGo" target="_blank" rel="noopener">Gameplay video ↗</a>
               <a class="btn small" href="https://github.com/kimzer06/together-in-the-void-scripts" target="_blank" rel="noopener">Code sample ↗</a>
             </div>
@@ -605,13 +572,6 @@
             <li><span class="k">Netcode</span><span class="v">Photon Fusion 2, Shared Mode<small>Migrated from Netcode for GameObjects</small></span></li>
             <li><span class="k">Timeline</span><span class="v">Aug 2025 – Oct 2026</span></li>
           </ul>
-        </div>
-
-        <div class="stats" aria-label="Project size">
-          <div class="stat"><b>250+</b><span>C# scripts</span></div>
-          <div class="stat"><b>~57k</b><span>lines of code</span></div>
-          <div class="stat"><b>60+</b><span>networked components</span></div>
-          <div class="stat"><b>15+</b><span>custom editor tools</span></div>
         </div>
 
         <div class="clips">
@@ -647,7 +607,6 @@
         <div>
           <div class="sys-head">
             <h4>What I built</h4>
-            <span class="label">9 systems</span>
           </div>
           <div class="systems">
             <div class="sys hl">
@@ -666,7 +625,7 @@
               <span class="label">Movement</span>
               <h5>Physics character controller</h5>
               <p>Rigidbody controller with dash, double jump, coyote time, jump buffering, stair step-up, ledge grab and climb, spline slides, 2.5D side-scrolling and portal traversal.</p>
-              <div class="tags"><span class="tag">~7k lines</span><span class="tag">5 movement modes</span></div>
+              <div class="tags"><span class="tag">Rigidbody</span><span class="tag">baked root motion</span></div>
             </div>
             <div class="sys">
               <span class="label">Abilities</span>
@@ -721,25 +680,29 @@
     </article>
 
     <div class="projects">
-      <article class="proj" aria-labelledby="ss-title">
-        <div class="gallery g3">
-          <button class="shot main" type="button" data-full="assets/soulsmith-1.jpg" aria-label="Enlarge Project SoulSmith screenshot 1"><img src="assets/soulsmith-1.jpg" alt="Project SoulSmith combat screenshot" loading="lazy" width="960" height="538"></button>
-          <button class="shot" type="button" data-full="assets/soulsmith-2.jpg" aria-label="Enlarge Project SoulSmith screenshot 2"><img src="assets/soulsmith-2.jpg" alt="Project SoulSmith inventory screenshot" loading="lazy" width="960" height="538"></button>
-          <button class="shot" type="button" data-full="assets/soulsmith-3.jpg" aria-label="Enlarge Project SoulSmith screenshot 3"><img src="assets/soulsmith-3.jpg" alt="Project SoulSmith equipment screenshot" loading="lazy" width="960" height="538"></button>
+      <article class="proj" id="jumpwf" aria-labelledby="jw-title">
+        <div class="gallery g4">
+          <button class="shot main" type="button" data-full="assets/jumpwf-3.jpg" aria-label="Enlarge Project JumpWF screenshot: Classic Course"><img src="assets/jumpwf-3.jpg" alt="Classic Course obstacle race with eight players" loading="lazy" width="1280" height="716"></button>
+          <button class="shot" type="button" data-full="assets/jumpwf-4.jpg" aria-label="Enlarge Project JumpWF screenshot: Arena Fight"><img src="assets/jumpwf-4.jpg" alt="Arena Fight, red team against blue team" loading="lazy" width="1280" height="716"></button>
+          <button class="shot" type="button" data-full="assets/jumpwf-2.jpg" aria-label="Enlarge Project JumpWF screenshot: Meteor Stage"><img src="assets/jumpwf-2.jpg" alt="Meteor Stage with landing rings on the platform" loading="lazy" width="1280" height="716"></button>
+          <button class="shot" type="button" data-full="assets/jumpwf-1.jpg" aria-label="Enlarge Project JumpWF screenshot: main menu"><img src="assets/jumpwf-1.jpg" alt="Jump With Friend main menu" loading="lazy" width="1280" height="716"></button>
         </div>
         <div class="proj-body">
           <div>
-            <h3 id="ss-title">Project SoulSmith</h3>
-            <div class="kind">Personal project · Hades-inspired action combat</div>
+            <h3 id="jw-title">Project JumpWF <span class="aka">Jump With Friend</span></h3>
+            <div class="kind">Personal project · online party game for up to 8 players</div>
           </div>
-          <div class="proj-meta"><span><b>Solo</b>, in development</span><span>2026</span><span>Unity 6 · URP · Odin · DOTween · MM Feedbacks</span></div>
+          <div class="proj-meta"><span><b>Solo</b>, in development</span><span>2026</span><span>Unity 6 · Photon Quantum 3 · ECS</span></div>
           <ul class="points">
-            <li><strong>Combat.</strong> A Hitbox → Hurtbox → Receiver damage pipeline with allocation-free hit payloads, a decaying stagger gauge, and attack speed that scales windup, active and recovery frames.</li>
-            <li><strong>Inventory and equipment.</strong> Item data in ScriptableObjects, runtime items as serializable C# instances so stacks, rarity rolls and IDs survive saving. Weapon, four rune slots and armor sit behind a provider interface, with drag-and-drop UI and stat allocation.</li>
-            <li><strong>Data-driven.</strong> Attacks, weapons and runes are authored as assets; an AnimatorOverrideController swaps clips per weapon and rune at runtime.</li>
-            <li><strong>Structure.</strong> One assembly per system, non-alloc queries on hot paths, and a shared stat-modifier pipeline for gear, buffs and progression.</li>
+            <li><strong>Six minigames, one character.</strong> Obstacle race (three courses), stage brawl, giant chase, meteor stage, floor fall and a 2D arena fight, all on one Fall Guys-style character that can dive, grab and get knocked down.</li>
+            <li><strong>Deterministic simulation.</strong> All rules run as Quantum ECS systems with fixed-point maths and the frame RNG. The Unity side only reads frames and sends input and commands.</li>
+            <li><strong>Prediction and rollback.</strong> Players push and grab each other, so a rollback can move your own character. Player-vs-player rules resolve in two passes with a fixed tie-break, and effects from other players wait for confirmation.</li>
+            <li><strong>Party flow in the sim.</strong> Lobby, vote, minigame draw, five rounds and a scoreboard. Room codes, scores that follow the player through leaving and rejoining, and late joiners who watch the round out.</li>
+            <li><strong>Testing determinism.</strong> A replay test for every minigame, and a desync lab that switches on broken rules in a live session so the checksum catches them.</li>
           </ul>
-          <div class="links"><a class="btn small" href="https://youtu.be/8sijRe6tnPE" target="_blank" rel="noopener">Prototype video ↗</a></div>
+          <div class="links">
+            <a class="btn small" href="https://youtu.be/-V_xqH4GMWM" target="_blank" rel="noopener">Gameplay video ↗</a>
+          </div>
         </div>
       </article>
 
@@ -778,10 +741,10 @@
       <h2>What I reach for</h2>
     </div>
     <dl class="skills">
-      <div class="skill"><dt>Networking</dt><dd><b>Photon Fusion 2</b> (Shared Mode), <b>Netcode for GameObjects</b>, Unity Relay, state authority and ownership, [Networked] state, RPC design, networked scene loading</dd></div>
+      <div class="skill"><dt>Networking</dt><dd><b>Photon Fusion 2</b> (Shared Mode), <b>Photon Quantum 3</b> (deterministic ECS, prediction and rollback), <b>Netcode for GameObjects</b>, Unity Relay, state authority and ownership, [Networked] state, RPC design, networked scene loading</dd></div>
       <div class="skill"><dt>Gameplay</dt><dd>Rigidbody character controllers, ability and interaction systems, puzzle logic, Cinemachine 3 cameras, Splines</dd></div>
       <div class="skill"><dt>Animation</dt><dd><b>Final IK</b> (Grounder, LookAt, LimbIK), Animator and root-motion baking, Generic rigs, Timeline</dd></div>
-      <div class="skill"><dt>Rendering</dt><dd>URP, HLSL and Shader Graph, stencil effects, shader warm-up, MaterialPropertyBlock, profiling</dd></div>
+      <div class="skill"><dt>Rendering</dt><dd>URP, HLSL and Shader Graph, stencil effects, shader warm-up, profiling</dd></div>
       <div class="skill"><dt>Tools &amp; data</dt><dd>Editor scripting (EditorWindow, MenuItem, scene automation), ScriptableObjects, Unity Localization, Input System, Addressables</dd></div>
       <div class="skill"><dt>Workflow</dt><dd>Git on GitHub and GitLab, Multiplayer Play Mode testing, working day to day with designers and artists</dd></div>
     </dl>
@@ -848,11 +811,9 @@
   (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Diagram packets and clips hold still for reduced motion.
+    // Clips hold still for reduced motion.
     if (reduce) {
-      var svg = document.getElementById('net-svg');
-      if (svg && svg.pauseAnimations) { svg.setCurrentTime(1.1); svg.pauseAnimations(); }
-      document.querySelectorAll('.clip video').forEach(function (v) {
+      document.querySelectorAll('video').forEach(function (v) {
         v.removeAttribute('autoplay'); v.pause(); v.controls = true;
       });
     }
